@@ -363,6 +363,9 @@ EPS = [
 ]
 
 
+CERTS = [('appoint', '춘천시 중독예방 서포터즈 2기 임명장', '임명장 · 2026. 04. 03'), ('award', '우수 서포터즈상 상장', '우수 서포터즈상 · 2026. 11. 27'), ('proof', '서포터즈 활동증명서', '활동증명서 · 2026. 04 – 11')]
+
+
 def haebang():
     R = '../'
     w = WORKS[1]
@@ -378,7 +381,7 @@ def haebang():
     s += '<main>' + phead(R, w, '알코올 중독을 겪은 사람들의 이야기를 인터뷰 형식으로 담아내는 기록 프로젝트.')
     s += f'''
 <div class="p-body">
-{meta([("역할", "기획<br>인터뷰<br>촬영<br>편집"), ("협업", "춘천시중독관리통합지원센터"), ("형식", "팟캐스트 · 유튜브 인터뷰"), ("회차", "EP 01–08"), ("바로가기", ext(LINKS["haebang"], "유튜브 채널"))])}
+{meta([("역할", "기획<br>인터뷰<br>촬영<br>편집"), ("협업", "춘천시중독관리통합지원센터"), ("형식", "팟캐스트 · 유튜브 인터뷰"), ("회차", "EP 01–08"), ("수상", "우수 서포터즈상<br>2026. 11. 27"), ("바로가기", ext(LINKS["haebang"], "유튜브 채널"))])}
 <div class="p-main">
   <figure class="rv" style="max-width:720px">{img("img/haebang/key.jpg", "해방일기 대표 이미지", R, lazy=False)}</figure>
   <div class="prose rv">
@@ -389,6 +392,9 @@ def haebang():
   <h2 class="sec-label mono" style="font-weight:400"><span>[ 회차 ]</span><span class="mute">08</span></h2>
   <div class="eps">{eps}
   </div>
+  <h2 class="sec-label mono" style="font-weight:400"><span>[ 기록 ]</span><span class="mute">03</span></h2>
+  <div class="prose rv"><p>2026년 4월 서포터즈 2기로 임명되어 11월까지 작가 · 인터뷰어로 활동했고, 활동을 마치며 우수 서포터즈상을 받았습니다.</p></div>
+  <div class="certs rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px">{''.join(f'<figure>{img(f"img/haebang/{f}.jpg", a, R, gallery="cert", title=c, w=900, h=1200)}<figcaption class="mono mute" style="margin-top:6px;font-size:12px">{E(c)}</figcaption></figure>' for f, a, c in CERTS)}</div>
 </div>
 </div>
 '''
