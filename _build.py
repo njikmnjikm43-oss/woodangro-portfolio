@@ -151,16 +151,16 @@ def yt(vid, label, R='../'):
 
 # ───────────────────────── 첫 화면 ─────────────────────────
 def index():
-    R = ''
+    R = '../'
     cards = ''
     for w in WORKS:
         cards += f'''
-    <a class="work rv" href="{w["slug"]}/">
+    <a class="work rv" href="{R}{w["slug"]}/">
       <span class="no mono">{w["no"]} — {E(w["kind"])}</span>
       <h3>{E(w["title"])}</h3>
       <p class="desc mono">{E(w["desc"])}</p>
       <p class="roles mono">{E(w["roles"])}</p>
-      <div class="pic"><img src="{w["pic"]}" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
+      <div class="pic"><img src="{R}{w["pic"]}" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
     </a>'''
     s = head('안원빈 · 우당로 — 포트폴리오',
              '기록자 · 콘텐츠 에디터 안원빈(우당로)의 작업. 첫 소설 『주먹 쥔 손으로 쓰다듬지 못해서』, 인터뷰 프로젝트 ‘해방일기’, 인스타그램 연재.',
@@ -190,12 +190,13 @@ def index():
 <section class="approach" aria-label="일하는 태도">
   <p class="mono mute">[ 태도 ]</p>
   <p class="big rv">시켜서 만든 것이 아니라 만들고 싶어서 만든 것들이 쌓였습니다. 연재와 팟캐스트, 인터뷰 영상, 그리고 첫 소설까지. 브랜드의 온도를 문장으로 옮기는 일이 제 직무라고 생각합니다.</p>
-  <p class="more mono rv"><a href="about/">소개 더 보기 [+]</a></p>
+  <p class="more mono rv"><a href="{R}about/">소개 더 보기 [+]</a></p>
 </section>
 </main>
 '''
     s += foot(R) + end(R)
-    write('index.html', s)
+    s = s.replace('<link rel="canonical" href="https://portfolio.woodangro.kr/">', '<meta name="robots" content="noindex">')
+    write('v1/index.html', s)  # 이전 첫 화면 보관용 — 지금 첫 화면은 v2/_build_v2.py가 만듭니다
 
 
 # ───────────────────────── 책 발간 ─────────────────────────

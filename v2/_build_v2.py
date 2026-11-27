@@ -34,7 +34,12 @@ def chk():
     return '<span class="chk">확인</span>'
 
 
+SHOW_FILL = False  # 북페어 실사 컷이 생기면 True로 바꾸고 사진을 넣으세요
+
+
 def fill(label, text, style=''):
+    if not SHOW_FILL:
+        return ''
     return f'<div class="fill"{style}><p class="mono">{label}</p><p>{text}</p></div>'
 
 
@@ -301,7 +306,23 @@ BODY = f'''<main>
 </main>
 '''
 
-head = HEAD.replace('</style>', EXTRA_CSS + '</style>')
-tail = TAIL.replace('시안 v2 · 01 해방일기만', '시안 v2 · 빨간 점선 = 채울 자리')
-open('index.html', 'w', encoding='utf-8').write(head + BODY + tail)
-print('built v2')
+DESC = '감각을 번역합니다. 콘텐츠 에디터 안원빈(우당로)의 작업 — 해방일기, 첫 소설, 인스타그램 연재, 우당로의 기록, woodangro.kr, 굿즈.'
+SEO = f'''<meta name="description" content="{DESC}">
+<link rel="canonical" href="https://portfolio.woodangro.kr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="遇當路 — 안원빈 포트폴리오">
+<meta property="og:description" content="{DESC}">
+<meta property="og:url" content="https://portfolio.woodangro.kr/">
+<meta property="og:image" content="https://portfolio.woodangro.kr/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png">'''
+head = (HEAD.replace('</style>', EXTRA_CSS + '</style>')
+        .replace('<title>遇當路 — 안원빈 포트폴리오 (시안)</title>', '<title>遇當路 — 안원빈 포트폴리오</title>')
+        .replace('<meta name="robots" content="noindex">', SEO))
+tail = TAIL.replace('<span class="draft">시안 v2 · 01 해방일기만</span>\n', '').replace('<span class="draft">시안 v2 · 01 해방일기만</span>', '')
+page = head + BODY + tail
+open('index.html', 'w', encoding='utf-8').write(page)
+# 첫 화면(portfolio.woodangro.kr/)에도 같은 페이지를 경로만 바꿔서 씁니다
+root = page.replace('"img/', '"v2/img/').replace('"../', '"').replace("'../", "'")
+open('../index.html', 'w', encoding='utf-8').write(root)
+print('built v2 → / and /v2/')

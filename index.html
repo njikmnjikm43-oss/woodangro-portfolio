@@ -3,107 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>안원빈 · 우당로 — 포트폴리오</title>
-<meta name="description" content="기록자 · 콘텐츠 에디터 안원빈(우당로)의 작업. 첫 소설 『주먹 쥔 손으로 쓰다듬지 못해서』, 인터뷰 프로젝트 ‘해방일기’, 인스타그램 연재.">
+<title>遇當路 — 안원빈 포트폴리오</title>
+<meta name="description" content="감각을 번역합니다. 콘텐츠 에디터 안원빈(우당로)의 작업 — 해방일기, 첫 소설, 인스타그램 연재, 우당로의 기록, woodangro.kr, 굿즈.">
 <link rel="canonical" href="https://portfolio.woodangro.kr/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="안원빈 · 우당로 — 포트폴리오">
-<meta property="og:description" content="기록자 · 콘텐츠 에디터 안원빈(우당로)의 작업. 첫 소설 『주먹 쥔 손으로 쓰다듬지 못해서』, 인터뷰 프로젝트 ‘해방일기’, 인스타그램 연재.">
+<meta property="og:title" content="遇當路 — 안원빈 포트폴리오">
+<meta property="og:description" content="감각을 번역합니다. 콘텐츠 에디터 안원빈(우당로)의 작업 — 해방일기, 첫 소설, 인스타그램 연재, 우당로의 기록, woodangro.kr, 굿즈.">
 <meta property="og:url" content="https://portfolio.woodangro.kr/">
 <meta property="og:image" content="https://portfolio.woodangro.kr/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d0d0c">
 <link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#f3efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;600&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;900&display=swap">
+<style>
+:root{--paper:#f3efe6;--ink:#151413;--mute:#77716a;--rule:#d9d2c4;--road:#d9381e;--card:#fbf9f4;
+  --serif:"Noto Serif KR",serif;--sans:"IBM Plex Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans KR",monospace;
+  --gut:clamp(36px,7vw,110px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;line-height:1.6}
+.mute{color:var(--mute)}
+.wrap{position:relative;z-index:1;width:min(1120px,100% - var(--gut) * 2);margin:0 auto}
+#road{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#road .base{fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+#road .ink{fill:none;stroke:var(--road);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#road .st circle{fill:var(--paper);stroke:var(--road);stroke-width:2.4}
+#road .st.on circle{fill:var(--road)}
+#road .st text{font-family:var(--mono);font-size:11px;fill:var(--road);letter-spacing:.06em}
+section{position:relative}
+
+/* 표지 */
+.cover{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:28px 0 0}
+.cover .top{display:flex;justify-content:space-between;align-items:baseline}
+.cover .mid{display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.cover .kanji{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(84px,17vw,250px);line-height:.92;letter-spacing:-.02em}
+.cover .kanji span{display:inline-block}
+.cover .kanji .r{color:var(--road)}
+.cover .sub{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+.cover .sub b{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,30px)}
+.cover .bottom{display:flex;justify-content:space-between;align-items:end;padding-bottom:28px;border-top:1px solid var(--ink);padding-top:12px}
+.cover .start{position:absolute;left:50%;bottom:0;width:1px;height:1px}
+
+/* 인트로 */
+.intro{padding:clamp(120px,20vh,220px) 0}
+.intro p.big{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,62px);line-height:1.32;max-width:15em}
+.intro p.big em{font-style:normal;color:var(--road)}
+.intro p.s{margin:28px 0 0;max-width:34em;color:#3d3a36;font-size:17px}
+
+/* 목차 */
+.toc{padding:0 0 clamp(120px,18vh,200px)}
+.label{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:10px;margin-bottom:28px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a,.toc li .off{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.toc .no{font-family:var(--mono);font-size:13px;color:var(--road)}
+.toc .t{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,34px);line-height:1.25}
+.toc .r{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right}
+.toc li a:hover .t{color:var(--road)}
+.toc li .off{opacity:.38}
+
+/* 프로젝트 첫 장 */
+.proj{padding-bottom:clamp(80px,12vh,140px)}
+.p-title{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 22px}
+.p-title .no{font-family:var(--mono);font-size:14px;color:var(--road)}
+.p-title h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.4vw,92px);line-height:1}
+.p-title .en{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.14em}
+.hero{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ddd}
+.hero img{width:100%;height:100%;object-fit:cover}
+.band{background:var(--ink);color:#efeae0;display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:clamp(18px,3vw,40px);padding:clamp(22px,3vw,38px)}
+.band h3{margin:0 0 10px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;color:#ff7a5c}
+.band p{margin:0;font-size:15px;line-height:1.8;color:#e6e0d4}
+.band dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:13.5px;line-height:1.55;align-content:start}
+.band dt{font-family:var(--mono);font-size:11.5px;color:#a49d90;letter-spacing:.08em;padding-top:2px;white-space:nowrap}
+.band dd{margin:0}
+.chk{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;background:#ffd84a;color:var(--ink);padding:0 .45em;margin-left:.35em;vertical-align:1px}
+
+/* 흐름 */
+.step{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:clamp(56px,9vh,96px) 0 0}
+.step header .no{font-family:var(--mono);font-size:12px;color:var(--road);letter-spacing:.1em}
+.step header h3{margin:6px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.3}
+.step header p{margin:10px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
+.step .body>p{margin:0 0 14px;max-width:36em}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow li{font-family:var(--mono);font-size:12.5px;border:1.5px solid var(--ink);padding:.35em .7em;background:var(--card)}
+.flow li.hi{background:var(--ink);color:var(--paper)}
+.flow li.arr{border:0;background:none;padding:0;color:var(--road)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.people div{background:var(--card);border:1px solid var(--rule);padding:14px}
+.people b{display:block;font-family:var(--serif);font-size:20px}
+.people span{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.fill{border:1.5px dashed var(--road);background:rgba(217,56,30,.04);padding:18px 20px;margin-top:14px}
+.fill .mono{color:var(--road);margin:0 0 6px}
+.fill p{margin:0;color:#4a4540;font-size:14.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eps{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}
+.eps td{border-bottom:1px solid var(--rule);padding:11px 8px;vertical-align:top}
+.eps td:first-child{font-family:var(--mono);font-size:12px;color:var(--road);white-space:nowrap;padding-left:0}
+.eps td.w{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.eps a{text-decoration:none}
+.eps a:hover{color:var(--road)}
+.shots{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:18px}
+.shots figure{margin:0}
+.shots figcaption{margin-top:6px}
+
+/* 다음 정류장 자리 */
+.next{padding:clamp(60px,10vh,120px) 0;display:grid;gap:10px}
+.next .off{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);opacity:.4}
+.next .off .no{font-family:var(--mono);font-size:13px;color:var(--road)}
+.next .off .t{font-family:var(--serif);font-weight:600;font-size:22px}
+
+/* 끝 */
+.end{min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 0}
+.end h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(60px,12vw,180px);line-height:.95;letter-spacing:-.01em}
+.end p{margin:20px 0 0;font-family:var(--serif);font-size:clamp(17px,1.8vw,22px)}
+.end .links{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px}
+.end .links a{text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.end .links a:hover{color:var(--road);border-color:var(--road)}
+.end .arrive{width:1px;height:1px;margin:0 auto 40px}
+.draft{position:fixed;right:12px;bottom:12px;z-index:5;font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--paper);padding:.35em .7em}
+
+@media (max-width:820px){
+  .band{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:14px}
+  .people{grid-template-columns:1fr 1fr}
+  .pair,.shots{grid-template-columns:1fr}
+  .toc li a,.toc li .off,.next .off{grid-template-columns:44px 1fr}
+  .toc .r,.next .off .r{grid-column:2;text-align:left}
+}
+
+.g{display:grid;gap:12px;margin-top:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.g figure{margin:0}.g figcaption{margin-top:6px}
+.g img{width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.quote{margin:18px 0 0;background:var(--card);border-left:3px solid var(--road);padding:20px 24px;font-family:var(--serif);font-size:16px;line-height:1.95;color:#2c2925;max-width:40em}
+.quote mark{background:rgba(217,56,30,.14);color:inherit;padding:0 .1em}
+.quote s{color:var(--mute)}
+.quote .src{display:block;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.count{border-collapse:collapse;margin-top:14px;font-size:14px;min-width:min(420px,100%)}
+.count td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0}
+.count td.n{font-family:var(--mono);color:var(--road);text-align:right;padding-right:0}
+.persona{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;background:var(--card);border:1px solid var(--rule);padding:16px 18px;font-size:14.5px;max-width:36em}
+.persona dt{font-family:var(--mono);font-size:11.5px;color:var(--mute);padding-top:2px}
+.persona dd{margin:0}
+.roles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.roles3.r4{grid-template-columns:repeat(4,1fr)}
+.hero.fit{background:#e9e4d8}.hero.fit img{object-fit:contain;padding:3%}
+.roles3 div{background:var(--card);border:1px solid var(--rule);padding:16px}
+.roles3 b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.roles3 span{font-size:13.5px;color:#4a4540;line-height:1.6}
+@media (max-width:820px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.roles3,.roles3.r4{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<svg id="road" aria-hidden="true"><path class="base" id="roadBase"/><path class="ink" id="roadInk"/><g id="stops"></g></svg>
 
-<div class="bar" role="navigation" aria-label="사이트 메뉴">
-  <a class="seal" href="./" aria-label="처음으로"><span class="br">「</span><img src="img/logo-w.png" alt="遇當路" width="66" height="20"><span class="br">」</span></a>
-  <nav><a href="#work">작업</a><a href="about/">소개</a></nav>
-  <p class="clock" id="clock" aria-hidden="true"></p>
-  <a class="contact" href="about/#contact">연락 →</a>
-</div>
 <main>
-<header class="hero">
-  <p class="ver mono">PORTFOLIO — 2026</p>
-  <h1 class="mark" aria-label="우당로"><span class="br">「</span><span class="ch">遇</span><span class="ch">當</span><span class="ch">路</span><span class="br">」</span></h1>
-  <div class="frame">
-    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="who mono">기록자 · 콘텐츠 에디터<br>관악, 서울</p>
-    <div class="lede">
-      <h1>안원빈 <span class="mute">·</span> 우당로</h1>
-      <p class="mono">감각을 번역합니다.<br>기획부터 집필, 촬영, 발행까지 혼자 완주해 본 사람입니다.</p>
+<section class="cover" aria-label="표지">
+  <div class="wrap" style="display:contents">
+    <div class="wrap top mono"><span>PORTFOLIO — 2026</span><span>CONTENT EDITOR</span></div>
+    <div class="wrap mid">
+      <h1 class="kanji" aria-label="우당로"><span>遇</span><span>當</span><span class="r">路</span></h1>
+      <p class="sub"><b>안원빈 · 우당로</b><span class="mono mute">우연이 당도하는 길 — A ROAD WHERE CHANCE ARRIVES</span></p>
     </div>
+    <div class="wrap bottom mono"><span>기록자 · 콘텐츠 에디터<br>관악, 서울</span><span style="text-align:right">한 줄의 길을 따라<br>일곱 개의 정류장 ↓</span></div>
   </div>
-  <p class="rule" aria-hidden="true"><i></i></p>
-</header>
+  <span class="start" data-stop="出發" data-x=".5"></span>
+</section>
 
-<section class="works" id="work" aria-labelledby="work-t">
-  <div class="sec-label mono"><h2 id="work-t" class="mono" style="margin:0;font-weight:400">[ 작업 ]</h2><span class="mute">05</span></div>
-  <div class="grid3">
-    <a class="work rv" href="book/">
-      <span class="no mono">01 — 책 발간</span>
-      <h3>주먹 쥔 손으로 쓰다듬지 못해서</h3>
-      <p class="desc mono">첫 소설. 글부터 표지·내지 디자인, 굿즈, 홍보 사이트와 영상까지 혼자 만든 책.</p>
-      <p class="roles mono">집필 + 출판 디자인 + 홍보</p>
-      <div class="pic"><img src="img/work/book.jpg" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
-    </a>
-    <a class="work rv" href="web/">
-      <span class="no mono">02 — 웹 디자인</span>
-      <h3>woodangro.kr</h3>
-      <p class="desc mono">책을 위한 사이트. 포스터 한 장이 입구가 되고, 카드 · 영화관 · 카세트 · 게임 네 개의 방으로 이어진다.</p>
-      <p class="roles mono">기획 + 디자인 + 개발</p>
-      <div class="pic"><img src="img/work/web.jpg" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
-    </a>
-    <a class="work rv" href="haebang/">
-      <span class="no mono">03 — 인터뷰 · 영상</span>
-      <h3>해방일기</h3>
-      <p class="desc mono">알코올 중독을 겪은 사람들의 이야기를 인터뷰로 담은 기록. 춘천시중독관리통합지원센터 협업, 8회.</p>
-      <p class="roles mono">기획 + 인터뷰 + 촬영 + 편집</p>
-      <div class="pic"><img src="img/work/haebang.jpg" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
-    </a>
-    <a class="work rv" href="instagram/">
-      <span class="no mono">04 — 연재</span>
-      <h3>인스타그램 연재</h3>
-      <p class="desc mono">짧은 조각글을 직접 조판해 이미지로 올린 연재. 여섯 편, 42장.</p>
-      <p class="roles mono">글 + 조판</p>
-      <div class="pic"><img src="img/work/ig.jpg" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
-    </a>
-    <a class="work rv" href="etc/">
-      <span class="no mono">05 — 그 밖의 작업</span>
-      <h3>기타</h3>
-      <p class="desc mono">금천 청년 아트크루 팝업작업실, 팟캐스트 ‘우당로의 기록’, 영상, 매거진, 앨범커버.</p>
-      <p class="roles mono">기획 + 운영 + 제작</p>
-      <div class="pic"><img src="img/work/etc.jpg" alt="" width="1600" height="1200" loading="lazy"><span class="go mono">보기 [+]</span></div>
-    </a>
+<section class="intro" aria-label="인트로">
+  <div class="wrap">
+    <p class="big" data-stop="" data-x="-1">감각을 <em>번역</em>합니다.</p>
+    <p class="s">기획부터 집필, 촬영, 발행까지 혼자 완주해 본 사람입니다. 사람의 이야기를 듣고, 그 이야기가 가장 잘 읽히는 형식을 찾아 끝까지 내보내는 일을 합니다.</p>
   </div>
 </section>
 
-<section class="approach" aria-label="일하는 태도">
-  <p class="mono mute">[ 태도 ]</p>
-  <p class="big rv">시켜서 만든 것이 아니라 만들고 싶어서 만든 것들이 쌓였습니다. 연재와 팟캐스트, 인터뷰 영상, 그리고 첫 소설까지. 브랜드의 온도를 문장으로 옮기는 일이 제 직무라고 생각합니다.</p>
-  <p class="more mono rv"><a href="about/">소개 더 보기 [+]</a></p>
+<section class="toc" aria-label="목차">
+  <div class="wrap">
+    <div class="label mono"><span>[ 정류장 ]</span><span>07</span></div>
+    <ol><li><a href="#p1"><span class="no">01</span><span class="t">해방일기</span><span class="r">인터뷰 · 편집 · 촬영</span></a></li><li><a href="#p2"><span class="no">02</span><span class="t">주먹 쥔 손으로 쓰다듬지 못해서</span><span class="r">집필 · 편집 · 출판</span></a></li><li><a href="#p3"><span class="no">03</span><span class="t">인스타그램 연재</span><span class="r">글 · 조판 · 채널 운영</span></a></li><li><a href="#p4"><span class="no">04</span><span class="t">우당로의 기록</span><span class="r">팟캐스트 기획 · 진행 · 편집</span></a></li><li><a href="#p5"><span class="no">05</span><span class="t">woodangro.kr</span><span class="r">콘텐츠 기획 · 웹</span></a></li><li><a href="#p6"><span class="no">06</span><span class="t">굿즈 세트</span><span class="r">텍스트를 물건으로</span></a></li><li><a href="#p7"><span class="no">07</span><span class="t">tooo00o_</span><span class="r">AI 영상 · 기획 · 연출</span></a></li></ol>
+  </div>
+</section>
+
+<section class="proj" id="p1" aria-labelledby="p1t">
+  <div class="wrap">
+    <div class="p-title" data-stop="01" data-x="-1"><span class="no">01</span><h2 id="p1t">해방일기</h2><span class="en">HAEBANG DIARY · 2026</span></div>
+    <div class="hero"><img src="v2/img/haebang-hero.jpg" alt="해방일기 유튜브 섬네일 — 고양이와 책, 해가 뜬 바닷가 마을 그림" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>알코올 중독 가정에서 자란 ‘성인아이’들은 자기 이야기를 어디서, 어떤 속도로 꺼낼 수 있을까. 춘천시중독관리통합지원센터의 ‘해방일기’는 치료적 글쓰기와 말하기로 그 이야기를 마주하는 프로젝트입니다.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>중독예방 서포터즈로 참여해 네 사람을 인터뷰하고, 그 이야기를 영상과 팟캐스트 여덟 편으로 편집했습니다. 촬영은 플레인어스와 함께했고, 센터와 강원시청자미디어센터가 제작을 지원했습니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2026. 03 – 11</dd><dt>기여도</dt><dd>인터뷰 · 편집 단독<br>촬영 공동 (플레인어스)</dd><dt>역할</dt><dd>인터뷰어 · 편집 연출 · 촬영</dd><dt>프로그램</dt><dd>Premiere Pro · Audition<br>Photoshop</dd><dt>결과</dt><dd>4명 · 8편<br>유튜브 · 팟캐스트 공개</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>말하기 어려운 이야기</h3><p>왜 이 사람들의 이야기였나</p></header>
+      <div class="body"><p>알코올 중독 가정에서 자란 분들의 이야기를 인터뷰로 담을 수 있다고 해서 서포터즈에 지원했습니다. 이분들이 어떤 이야기를 품고 계실지 궁금했습니다.</p><p>알코올 중독 가정에서 자란 네 사람이 카메라 앞에서 자기 이야기를 했습니다. 저는 질문을 하고, 그 이야기가 듣는 사람에게 닿는 형태로 정리하는 역할을 맡았습니다.</p><p>가장 조심한 건 대상자분들의 트라우마를 건드리지 않는 것이었습니다. 제일 어려웠던 건 쓸 단어를 고르는 일이었습니다. 이 사람이 어떤 단어에 민감하게 반응할지 가늠하려고, 인터뷰가 이어지는 한 시간 내내 집중했습니다. 쉬운 보통의 언어에서 시작해 조금 민감한 단어까지, 천천히 선을 알아 갔습니다.</p><p class="quote">중독은 선택이 아니라 병이었습니다. 세대를 이어 내려갈 수 있는 병이요.<span class="src">활동을 마치고</span></p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>한 편의 구성</h3><p>각 편이 같은 순서로 흐르게</p></header>
+      <div class="body"><p>구성을 짤 때는 대상자의 편안함만 생각했습니다. 조금이라도 불편할 여지가 보이면 그 상황을 편하게 벗어날 수 있도록, 본 이야기에 들어가기 전에 ‘세이프 워드’를 함께 정했습니다. 한 사람당 두 편씩, 네 사람의 이야기를 담았습니다.</p><ol class="flow" aria-label="한 편의 흐름"><li>오프닝</li><li class="arr">→</li><li>자기소개</li><li class="arr">→</li><li class="hi">세이프 워드</li><li class="arr">→</li><li>성인아이로서의 이야기</li><li class="arr">→</li><li>가정 안의 알코올</li></ol><div class="people"><div><b>마련이</b><span>EP 01 – 02</span></div><div><b>백합임</b><span>EP 03 – 04</span></div><div><b>물티슈</b><span>EP 05 – 06</span></div><div><b>이누</b><span>EP 07 – 08</span></div></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 원고</p><h3>첫 질문과 가장 어려운 질문</h3><p>질문이 분위기를 만든다</p></header>
+      <div class="body"><div class="pair"><div><p class="mono" style="color:var(--road);margin:0">첫 질문 — 매번 같은</p><p class="quote">요즘의 자신을 사물에 비유하자면, 무엇인가요?<span class="src">세이프 워드를 만들고, 근황을 듣기 위한 질문</span></p><p style="margin-top:12px;font-size:14.5px">사람이 자기 근황을 말할 때 쓰는 문장을 들여다보면 그 사람의 습관이 보입니다. 이 답에서 세이프 워드가 나왔습니다.</p></div><div><p class="mono" style="color:var(--road);margin:0">가장 어려운 질문</p><p class="quote">알코올 중독 그 자체, 그리고 과거에 대해 묻는 질문<span class="src">본 이야기</span></p><p style="margin-top:12px;font-size:14.5px">과거를 묻는 일이 가장 어려웠습니다. 그런 대화를 나눌 수 있는 분위기가 만들어질 때까지, 앞의 질문들에 공을 들였습니다.</p></div></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>여덟 편</h3><p>유튜브 ‘해방일기’ 채널 · 팟캐스트</p></header>
+      <div class="body"><p>촬영할 때는 그분들을 평면적인 구도에 가두고 싶지 않았습니다. 편집할 때는 제 손에서 그 진심이 왜곡될까 늘 조심스러웠습니다. 한 컷을 자를 때도 조심스럽게 잘랐습니다.</p><table class="eps"><tr><td>EP 01</td><td><a href="https://www.youtube.com/watch?v=qJzbJj1FUGI" target="_blank" rel="noopener">알라틴, 성인아이, 그리고 알아넌으로 살아가는 ‘마련이’의 이야기</a></td><td class="w">21:15</td></tr><tr><td>EP 02</td><td><a href="https://www.youtube.com/watch?v=7trahGauHIw" target="_blank" rel="noopener">고마운 나에게, 나를 찾아가는 ‘마련이’의 여정</a></td><td class="w">20:14</td></tr><tr><td>EP 03</td><td><a href="https://www.youtube.com/watch?v=Dc5gdMI8tTI" target="_blank" rel="noopener">죽고 싶었던 밤들을 지나, 비로소 죽음을 잘 준비하기까지 (팟캐스트)</a></td><td class="w">18:17</td></tr><tr><td>EP 04</td><td><a href="https://www.youtube.com/watch?v=KfY3VjXa20M" target="_blank" rel="noopener">죽고 싶었던 밤들을 지나, 비로소 죽음을 잘 준비하기까지</a></td><td class="w">21:28</td></tr><tr><td>EP 05</td><td><a href="https://www.youtube.com/watch?v=OWx5TZaEwDQ" target="_blank" rel="noopener">알코올 중독자의 자식들이 어떤 고통 속에서 자라는지, 낱낱이 말하고 싶었어요 · 1편</a></td><td class="w">20:29</td></tr><tr><td>EP 06</td><td><a href="https://www.youtube.com/watch?v=5vOzqdFsczY" target="_blank" rel="noopener">알코올 중독자의 자식들이 어떤 고통 속에서 자라는지, 낱낱이 말하고 싶었어요 · 2편</a></td><td class="w">23:48</td></tr><tr><td>EP 07</td><td><a href="https://www.youtube.com/watch?v=vMSKuKwVqK4" target="_blank" rel="noopener">“막상 성인이 되니까, 그 술병이랑 너무 친해져 있더라고요” · 1편</a></td><td class="w">20:36</td></tr><tr><td>EP 08</td><td><a href="https://www.youtube.com/watch?v=r9468XcXdr8" target="_blank" rel="noopener">“내 인생에서 해방은 죽음이라고 생각했어요” · 2편</a></td><td class="w">23:50</td></tr></table><div class="g g2"><figure><img src="v2/img/haebang-hero.jpg" alt="해방일기 영상 섬네일" loading="lazy"><figcaption class="mono mute">유튜브 섬네일</figcaption></figure><figure><img src="v2/img/haebang-key.jpg" alt="해방일기 대표 이미지" loading="lazy"><figcaption class="mono mute">프로젝트 대표 이미지</figcaption></figure></div><p style="margin-top:18px">대상자분들 모두 고맙다는 말을 전해 주셨습니다. 센터장님과 성인아이 작가님들을 모시고 연 상영회에서는 모두가 울었다고 들었습니다. 인터뷰어이자 편집 연출자로서, 대상자의 진심을 보는 사람에게 전할 수 있어 다행이었습니다. 저를 믿고 이야기해 주신 분들께 감사합니다.</p><p class="quote">그럼에도 살아 있다는 것. 살아만 있으면 바뀔 수 있다는 용기를 얻어 가시길 바랍니다.<span class="src">이 영상을 보는 사람에게</span></p></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p2" aria-labelledby="p2t">
+  <div class="wrap">
+    <div class="p-title" data-stop="02" data-x="-1"><span class="no">02</span><h2 id="p2t">주먹 쥔 손으로 쓰다듬지 못해서</h2><span class="en">FIRST NOVEL · 2026</span></div>
+    <div class="hero fit"><img src="img/book/cover-spread.jpg" alt="『주먹 쥔 손으로 쓰다듬지 못해서』 표지 펼침면" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>함께 산다는 것은 무엇일까. 사랑하는 사람들의 관계 자체보다, 관계 이후에 남겨지는 것들과 남겨진 사람들에 대해 쓰고 싶었습니다.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>엇갈리는 네 사람의 시점으로 쓴 첫 소설입니다. 집필부터 퇴고, 표지와 내지 디자인까지 직접 하고 독립출판으로 펴냈습니다. 인디펍 · 2026년 11월 13일 출간.</p></div>
+      <dl><dt>작업기간</dt><dd>2026. 06 초안 · 08 집필<br>출간 2026. 11. 13</dd><dt>기여도</dt><dd>집필 · 편집 · 디자인 단독<br>유통 인디펍</dd><dt>역할</dt><dd>작가 · 편집 · 북디자인</dd><dt>프로그램</dt><dd>InDesign · Photoshop<br>AI (Claude)</dd><dt>결과</dt><dd>128×182mm · 208쪽<br>서점 네 곳 유통</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>한 문장에서</h3><p>모든 장면을 재는 기준</p></header>
+      <div class="body"><p>원고 전체를 한 문장에 맞춰 재며 썼습니다. 장면을 넣고 뺄 때마다 이 문장을 증명하는지, 흐리는지를 먼저 봤습니다.</p><p class="quote">사랑은 증거를 남기지만, 증거는 사랑을 증명할 수 없다.<span class="src">기준 문장</span></p><dl class="persona"><dt>기준 독자</dt><dd>27세 · 초등학교 교사. 밥을 차려 두고, 상대가 방으로 들어가는 걸 보는 사람.</dd><dt>쓰임</dt><dd>장면이 이 사람에게 설명 없이 읽히는지로 판단</dd></dl></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>네 사람, 엇갈리는 시점</h3><p>같은 식탁을 다른 눈으로</p></header>
+      <div class="body"><p>작가 류, 카페에서 일하는 지연, 그리고 두 사람 곁의 사람들. 같은 사건을 네 사람이 서로 다른 자리에서 보도록 장을 나눴습니다. 제목도 원고와 함께 바뀌었습니다.</p><ol class="flow" aria-label="제목의 변화"><li>흔적을 확인한답시고</li><li class="arr">→</li><li>흔적을 찾는답시고</li><li class="arr">→</li><li class="hi">주먹 쥔 손으로 쓰다듬지 못해서</li></ol><p style="margin-top:14px">이전 제목들은 흔했습니다. 무명 작가가 책을 팔려면 궁금증이 드는 제목이 있어야 한다고 생각했고, 그 생각 아래에서 지금의 제목이 나왔습니다. 시계절 작가님이 제목 짓는 일을 도와주셨습니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 원고</p><h3>퇴고의 기준</h3><p>초고 약 62,000자 전수 검토</p></header>
+      <div class="body"><p>초고를 처음부터 끝까지 검색해, 습관처럼 반복되는 동작 묘사를 세었습니다. 많이 나온 것부터 장면마다 꼭 필요한지 따져 덜어냈습니다.</p><table class="count"><tr><td>진동 · 알림이 울린다</td><td class="n">45</td></tr><tr><td>식사 소리 (달그락)</td><td class="n">42</td></tr><tr><td>향이 풍긴다 · 냄새를 맡는다</td><td class="n">31</td></tr><tr><td>웃는다 · 미소</td><td class="n">30</td></tr><tr><td>고개를 끄덕인다</td><td class="n">29</td></tr></table><p class="mono mute" style="margin-top:6px">초고 기준 횟수 · 2026. 09</p><div class="pair" style="margin-top:18px"><div><p class="mono" style="color:var(--mute);margin:0">초고 — 「흔적을 찾는답시고」 교정 전</p><p class="quote">자리에서 일어나 쓰레기를 버리고 돌아오니 앞자리는 비어있었다. 대신 안방 앞쪽에 화장실 문을 닫는 소리가 들렸다. 이어서 샤워기에서 물이 나오는 소리가 들렸다. <s>갑자기 머리라도 감으려고 하나.</s> 이럴거면 청소 당번을 왜 정했는지.<span class="src">1장 · 류</span></p></div><div><p class="mono" style="color:var(--road);margin:0">책 — 『주먹 쥔 손으로 쓰다듬지 못해서』 8쪽</p><p class="quote">자리에서 일어나 쓰레기를 버리고 돌아오니, 앞자리는 비어 있었다. 대신 안방 쪽의 화장실 문이 닫히는 소리가 울렸고, 이어서 샤워기 물이 나오는 소리가 들렸다. <mark>식탁 위에는 서로 다른 파스타 두 접시만 남겨져 있었다.</mark> 이럴 거면 청소 당번을 왜 정했는지.<span class="src">1장 「배부른 줄도 모르고」 · 류</span></p></div></div><p style="margin-top:12px;font-size:14.5px">끊어진 문장을 한 호흡으로 잇고, 류의 짐작(“머리라도 감으려고 하나”)을 지웠습니다. 그 자리에 남겨진 두 접시를 놓았습니다. 설명하지 않고, 남은 것만 보이게.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>책이라는 물건</h3><p>판형 · 내지 · 메신저 지면 · 표지</p></header>
+      <div class="body"><p>본문 글자를 조금 크게, 간격을 넉넉하게 잡아 부모님 세대와 제 또래가 같은 책을 읽을 수 있게 했습니다. 소설 속 문자메시지는 실제 메신저 화면처럼, 읽지 않은 ‘1’까지 지면에 옮겼습니다.</p><div class="g g3"><figure><img src="img/book/sp-ch1.jpg" alt="차례와 1장 표제지" loading="lazy"><figcaption class="mono mute">차례 · 1장 표제지</figcaption></figure><figure><img src="img/book/sp-msg.jpg" alt="메신저 화면을 옮긴 156–157쪽" loading="lazy"><figcaption class="mono mute">메신저 지면</figcaption></figure><figure><img src="img/book/sp-19.jpg" alt="18–19쪽" loading="lazy"><figcaption class="mono mute">본문</figcaption></figure></div><div class="g g3"><figure><img src="img/book/proc-silhouette.jpg" alt="꽃 실루엣 작업" loading="lazy"><figcaption class="mono mute">표지 — 실루엣</figcaption></figure><figure><img src="img/book/proc-draft.jpg" alt="제목을 얹은 초안" loading="lazy"><figcaption class="mono mute">표지 — 초안</figcaption></figure><figure><img src="img/book/cover.jpg" alt="최종 앞표지" loading="lazy"><figcaption class="mono mute">표지 — 최종</figcaption></figure></div><p style="margin-top:16px">인디펍 · 교보문고 · YES24 · 알라딘에서 판매합니다.</p></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p3" aria-labelledby="p3t">
+  <div class="wrap">
+    <div class="p-title" data-stop="03" data-x="-1"><span class="no">03</span><h2 id="p3t">인스타그램 연재</h2><span class="en">INSTAGRAM SERIES · @woodang_ro</span></div>
+    <div class="hero"><img src="v2/img/ig-hero.jpg" alt="인스타그램 연재 다섯 편의 첫 장" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>피드를 넘기는 손가락이 멈추는 건 몇 초입니다. 그 안에 짧은 글 한 편을 끝까지 읽히게 하려면 무엇을 줄이고, 무엇을 보여줘야 할까.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>‘우당로’라는 이름으로 짧은 조각글을 직접 조판해 이미지로 올렸습니다. 여섯 편, 42장. 이 연재에서 쌓인 이야기들이 첫 소설로 이어졌습니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2025. 08. 05 – 현재</dd><dt>기여도</dt><dd>글 · 조판 · 운영 단독</dd><dt>역할</dt><dd>작가 · 에디터 · 채널 운영</dd><dt>프로그램</dt><dd>Canva · Photoshop<br>InDesign</dd><dt>결과</dt><dd>6편 · 42장<br>최고 반응 좋아요 106</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>몇 초 안에</h3><p>피드에서 글이 읽히는 조건</p></header>
+      <div class="body"><p>한 편을 여러 장으로 나눠 올렸습니다. 첫 장은 제목을 단 표지이고, 넘길수록 글이 이어집니다.</p><p>지킨 원칙은 하나, 눈에 잘 들어오는 것이었습니다. 책을 조판하면서도 느꼈지만 미감에 정답은 없습니다. 내 눈에 보기 편하게, 그리고 읽을 사람을 정하고 그 사람의 눈에 잘 들어오게. 그게 전부입니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>여섯 편의 표지</h3><p>편마다 다른 얼굴</p></header>
+      <div class="body"><div class="g g3"><figure><img src="img/ig/s1-01.jpg" alt="오른눈" loading="lazy"><figcaption class="mono mute">오른눈</figcaption></figure><figure><img src="img/ig/s2-01.jpg" alt="올해는 기쁜 일이 있으려나" loading="lazy"><figcaption class="mono mute">올해는 기쁜 일이 있으려나</figcaption></figure><figure><img src="img/ig/s3-01.jpg" alt="장마의 형태" loading="lazy"><figcaption class="mono mute">장마의 형태</figcaption></figure><figure><img src="img/ig/s4-01.jpg" alt="흑백인간" loading="lazy"><figcaption class="mono mute">흑백인간</figcaption></figure><figure><img src="img/ig/s5-01.jpg" alt="단편소설" loading="lazy"><figcaption class="mono mute">단편소설</figcaption></figure><figure><img src="img/ig/s6-01.jpg" alt="우울은 수용성이래" loading="lazy"><figcaption class="mono mute">우울은 수용성이래</figcaption></figure></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 원고</p><h3>한 편을 처음부터 끝까지</h3><p>오른눈 · 10장</p></header>
+      <div class="body"><div class="g g5"><figure><img src="img/ig/s1-01.jpg" alt="오른눈 1" loading="lazy"><figcaption class="mono mute">01</figcaption></figure><figure><img src="img/ig/s1-02.jpg" alt="오른눈 2" loading="lazy"><figcaption class="mono mute">02</figcaption></figure><figure><img src="img/ig/s1-03.jpg" alt="오른눈 3" loading="lazy"><figcaption class="mono mute">03</figcaption></figure><figure><img src="img/ig/s1-04.jpg" alt="오른눈 4" loading="lazy"><figcaption class="mono mute">04</figcaption></figure><figure><img src="img/ig/s1-05.jpg" alt="오른눈 5" loading="lazy"><figcaption class="mono mute">05</figcaption></figure><figure><img src="img/ig/s1-06.jpg" alt="오른눈 6" loading="lazy"><figcaption class="mono mute">06</figcaption></figure><figure><img src="img/ig/s1-07.jpg" alt="오른눈 7" loading="lazy"><figcaption class="mono mute">07</figcaption></figure><figure><img src="img/ig/s1-08.jpg" alt="오른눈 8" loading="lazy"><figcaption class="mono mute">08</figcaption></figure><figure><img src="img/ig/s1-09.jpg" alt="오른눈 9" loading="lazy"><figcaption class="mono mute">09</figcaption></figure><figure><img src="img/ig/s1-10.jpg" alt="오른눈 10" loading="lazy"><figcaption class="mono mute">10</figcaption></figure></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>채널</h3><p>@woodang_ro</p></header>
+      <div class="body"><p>연재는 인스타그램 @woodang_ro에 올렸고, 여기서 쌓인 이야기들이 첫 소설 『주먹 쥔 손으로 쓰다듬지 못해서』로 이어졌습니다.</p><p>가장 반응이 좋았던 글은 2026년 3월 8일에 올린 글입니다. 조회 수 자체는 높지 않았지만 좋아요가 106개 달렸습니다. 많이 보이기보다 보는 사람에게 오래 남은 글이었습니다. — <a href="https://www.instagram.com/woodang_ro/p/DVn5eWmiWPz/" target="_blank" rel="noopener">게시물 보기 →</a></p></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p4" aria-labelledby="p4t">
+  <div class="wrap">
+    <div class="p-title" data-stop="04" data-x="-1"><span class="no">04</span><h2 id="p4t">우당로의 기록</h2><span class="en">PODCAST · 2025 – 2026</span></div>
+    <div class="hero"><img src="v2/img/pod-hero.jpg" alt="팟캐스트 우당로의 기록 1–4화 커버" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>글 밖에서 하고 싶은 말이 생겼습니다. 혼자 쓰는 글이 아니라, 듣는 사람과 같이 걷는 형식으로 말할 수 있을까.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>한 회에 한 문장 — 책이나 드라마, 영화 속 한 문장에 기대어 하나의 감정을 함께 걸어가는 팟캐스트입니다. 기획, 대본, 진행, 녹음, 편집까지 혼자 했습니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2025. 12 – 현재</dd><dt>기여도</dt><dd>단독</dd><dt>역할</dt><dd>기획 · 대본 · 진행 · 편집</dd><dt>프로그램</dt><dd>Audition · Premiere Pro</dd><dt>결과</dt><dd>팟빵 · 유튜브 공개</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>같이 걷는 말</h3><p>왜 글이 아니라 목소리였나</p></header>
+      <div class="body"><p>글 말고도 저를 보여 주고 싶었습니다. 소설로는 할 수 없는 말들을 하고 싶었습니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>한 회의 형식</h3><p>매회 같은 틀, 다른 문장</p></header>
+      <div class="body"><p>모든 회는 같은 틀을 지킵니다. 한 문장을 고르고, 그 문장이 건드리는 감정 하나를 정하고, 같은 인사로 닫습니다.</p><ol class="flow" aria-label="한 회의 흐름"><li>한 감정</li><li class="arr">→</li><li class="hi">한 문장</li><li class="arr">→</li><li>함께 걷기</li><li class="arr">→</li><li>듣는 사람에게 묻기</li><li class="arr">→</li><li class="hi">닫는 인사</li></ol><p class="quote">감정이 머무는 길, 우연이 당도하는 곳. 오늘도 편안한 산책이 되기를 바랍니다.<span class="src">매회 닫는 인사</span></p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 원고</p><h3>회차 소개글</h3><p>대본의 첫 문장들</p></header>
+      <div class="body"><p class="quote">처음은 늘 조금 엉망입니다. 어디서부터 잘못 엉킨 건지도 모르고, 어쩌다 마음이 그렇게 기울어버렸는지 설명하기도 어렵습니다.<span class="src">첫번째 기록 「처음의 엉망」 소개글</span></p><p class="quote">최근에 이런 말을 봤어요. “고슴도치는 누가 달래 주나?” 생각해 보면 고슴도치는, 그것도 세상을 향해 가시를 잔뜩 세우고 있는 고슴도치를 달래 줄 수 있는 사람은 없습니다.<span class="src">「고슴도치는 누가 달래 주나」 대본 도입 · 유튜브 @woodang_ro</span></p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>기록들</h3><p>팟빵 · 유튜브 @woodang_ro</p></header>
+      <div class="body"><table class="eps"><tr><td>첫번째 기록</td><td>처음의 엉망<br><span class="mono mute">류근 『사랑이 다시 내게 말을 거네』 · 첫사랑의 흔적과 처음의 마음</span></td><td class="w">2025. 12. 05</td></tr><tr><td>두번째 기록</td><td>녹음으로 푸르러진 두번째 기회<br><span class="mono mute">드라마 『폭싹 속았수다』 · 부모님의 겨울 아래에서 자란 푸름</span></td><td class="w">2025. 12. 12</td></tr><tr><td>세번째 기록</td><td>아직, 잘 모르겠습니다<br><span class="mono mute">김화진 『우연한 작별, 우연한 작별』 · 끝난 뒤에야 시작되는 감정</span></td><td class="w">2025. 12. 19</td></tr><tr><td>네번째 기록</td><td>오늘이라고 부르기로 했다<br><span class="mono mute">영화 『에브리씽 에브리웨어 올 앳 원스』 · 각본 없는 삶에서 선택을 껴안는 법</span></td><td class="w">2026. 01. 23</td></tr></table><div class="g g4"><figure><img src="v2/img/pod-ep1.jpg" alt="1화 커버" loading="lazy"><figcaption class="mono mute">1화 커버</figcaption></figure><figure><img src="v2/img/pod-ep2.jpg" alt="2화 커버" loading="lazy"><figcaption class="mono mute">2화 커버</figcaption></figure><figure><img src="v2/img/pod-ep3.jpg" alt="3화 커버" loading="lazy"><figcaption class="mono mute">3화 커버</figcaption></figure><figure><img src="v2/img/pod-ep4.jpg" alt="4화 커버" loading="lazy"><figcaption class="mono mute">4화 커버</figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p5" aria-labelledby="p5t">
+  <div class="wrap">
+    <div class="p-title" data-stop="05" data-x="-1"><span class="no">05</span><h2 id="p5t">woodangro.kr</h2><span class="en">BOOK SITE · 2026</span></div>
+    <div class="hero"><img src="img/web/d-main.jpg" alt="woodangro.kr 메인 — 포스터" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>책 소개 페이지는 대부분 한 번 보고 닫힙니다. 책을 읽기 전에, 책 속 장면에 먼저 들어가 머물게 할 수는 없을까.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>포스터 한 장을 입구로, 연초 카드를 섞는 방 · 낭독 영화관 · 카세트 라디오 · 게임 네 개의 방을 만들었습니다. 1장 미리 읽기, 심리 테스트, 메신저 게임 ‘읽지 않음’도 책의 문장으로 썼습니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2026. 10. 30 – 11. 12</dd><dt>기여도</dt><dd>기획 · 글 · 디자인 단독</dd><dt>역할</dt><dd>콘텐츠 기획 · 웹 디자인</dd><dt>프로그램</dt><dd>HTML · CSS · JS<br>AI (Claude)</dd><dt>결과</dt><dd>방 4개 + 콘텐츠 3종</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>설명 대신 장소</h3><p>책 소개가 아니라 책 속으로</p></header>
+      <div class="body"><p>줄거리를 설명하는 대신, 책에 나오는 물건과 장면을 방으로 만들었습니다. 들어온 사람이 무엇을 누를지 스스로 고르게 했습니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>네 개의 방</h3><p>책의 물건 → 사이트의 방</p></header>
+      <div class="body"><div class="roles3 r4"><div><b>CARD</b><span>연초 카드 열두 장을 섞어 다섯 장씩. 누르면 그 장면의 본문.</span></div><div><b>映畫館</b><span>극장 스크린에서 낭독 영상 상영.</span></div><div><b>LISTEN</b><span>카세트를 넣으면 낭독과 노래 일곱 곡.</span></div><div><b>GAME</b><span>티켓을 모니터에 넣으면 심리 테스트 · 읽지 않음.</span></div></div><div class="g g2"><figure><img src="img/web/d-card.jpg" alt="CARD" loading="lazy"><figcaption class="mono mute">CARD</figcaption></figure><figure><img src="img/web/d-cinema.jpg" alt="映畫館" loading="lazy"><figcaption class="mono mute">映畫館</figcaption></figure><figure><img src="img/web/d-listen.jpg" alt="LISTEN" loading="lazy"><figcaption class="mono mute">LISTEN</figcaption></figure><figure><img src="img/web/d-game.jpg" alt="FLASH GAME" loading="lazy"><figcaption class="mono mute">FLASH GAME</figcaption></figure></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 지면</p><h3>흑백의 책, 원색의 사이트</h3><p>왜 이 색이었나</p></header>
+      <div class="body"><p>책의 삽화와 굿즈는 전부 흑백입니다. 그래서 그 책을 알리는 홈페이지만큼은 더 많은 색과 강한 인상을 주고 싶었습니다. 빨강 · 노랑 · 파랑 · 검정 네 가지 면으로 지면을 나누고, 흑백 삽화 한 장을 두 가지 색으로 바꿔 메인에 놓았습니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>공개</h3><p>첫 공개부터 지금까지</p></header>
+      <div class="body"><p>10월 30일 첫 공개 이후 카세트 라디오, 카지노, 1970년대 빠칭코를 거쳐 지금의 포스터 메인이 됐습니다.</p><figure style="margin:16px 0 0"><video src="media/web-making.mp4" poster="media/web-making-poster.jpg" controls preload="none" playsinline style="width:100%;background:#000"></video><figcaption class="mono mute" style="margin-top:6px">과정 영상 · 30초 · 무음</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p6" aria-labelledby="p6t">
+  <div class="wrap">
+    <div class="p-title" data-stop="06" data-x="-1"><span class="no">06</span><h2 id="p6t">굿즈 세트</h2><span class="en">OBJECTS · 2026</span></div>
+    <div class="hero"><img src="v2/img/goods-set.jpg" alt="틴케이스와 연초 카드, 낭독 NFC 키링 목업" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>책을 덮은 뒤에도 문장이 손에 남을 수 있을까. 읽는 사람이 책 밖으로 가져갈 수 있는 물건을 만들고 싶었습니다.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>책 속 열두 장면을 옮긴 연초 카드와 그 카드를 담는 틴케이스, 휴대폰을 대면 낭독이 재생되는 NFC 키링, 그리고 스티커. 물건마다 책의 장면 · 문장 · 목소리를 하나씩 맡습니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2026. 10 – 11</dd><dt>기여도</dt><dd>기획 · 문안 · 디자인 단독</dd><dt>역할</dt><dd>기획 · 에디터 · 디자인</dd><dt>프로그램</dt><dd>InDesign · Photoshop<br>AI (목업)</dd><dt>결과</dt><dd>카드 12종 · 틴케이스<br>키링 · 스티커</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 질문</p><h3>책 밖의 문장</h3><p>물건이 맡는 역할</p></header>
+      <div class="body"><div class="roles3"><div><b>장면</b><span>연초 카드 — 옛 담뱃갑 속 카드처럼, 앞면엔 그림과 한 줄, 뒷면엔 그 장면의 본문.</span></div><div><b>문장</b><span>틴케이스 — 소설 속 문장을 담배 모양으로 말아 담았습니다.</span></div><div><b>목소리</b><span>NFC 키링 — 휴대폰을 대면 낭독이 바로 재생됩니다.</span></div></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 기획</p><h3>연초 카드 열두 장</h3><p>앞면 한 줄 · 뒷면 본문</p></header>
+      <div class="body"><div class="g g2"><figure><img src="img/goods/tin-hand.jpg" alt="틴케이스에서 연초 카드를 꺼내는 손" loading="lazy"><figcaption class="mono mute">틴케이스 속 연초 카드</figcaption></figure><figure><img src="img/goods/set-flatlay.jpg" alt="틴케이스, 봉투, 카드, 스티커를 펼친 구성" loading="lazy"><figcaption class="mono mute">구성 — 틴케이스 · 봉투 · 카드 · 스티커</figcaption></figure></div><div class="g g5"><figure><img src="img/book/card-01.jpg" alt="연초 카드 No.01" loading="lazy"><figcaption class="mono mute">No.01</figcaption></figure><figure><img src="img/book/card-04.jpg" alt="연초 카드 No.04" loading="lazy"><figcaption class="mono mute">No.04</figcaption></figure><figure><img src="img/book/card-06.jpg" alt="연초 카드 No.06" loading="lazy"><figcaption class="mono mute">No.06</figcaption></figure><figure><img src="img/book/card-09.jpg" alt="연초 카드 No.09" loading="lazy"><figcaption class="mono mute">No.09</figcaption></figure><figure><img src="img/book/card-12.jpg" alt="연초 카드 No.12" loading="lazy"><figcaption class="mono mute">No.12</figcaption></figure></div><div class="g g4"><figure><img src="img/book/cardback-01.jpg" alt="연초 카드 No.01 뒷면" loading="lazy"><figcaption class="mono mute">No.01 뒷면 — 1장 본문</figcaption></figure><figure><img src="img/book/cardback-10.jpg" alt="연초 카드 No.10 뒷면" loading="lazy"><figcaption class="mono mute">No.10 뒷면</figcaption></figure></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">03 — 원고</p><h3>낭독이 재생되는 키링</h3><p>들고 다니는 목소리</p></header>
+      <div class="body"><p>대면 소리가 나는 물건. 키링 속지는 반으로 접는 양면입니다.</p><div class="g g2"><figure><img src="img/goods/keyring-bag.jpg" alt="에코백에 단 낭독 NFC 키링" loading="lazy"><figcaption class="mono mute">가방에 단 키링</figcaption></figure><figure><img src="img/goods/keyring-open.jpg" alt="양쪽으로 펼친 키링 속지" loading="lazy"><figcaption class="mono mute">펼친 키링 — 양면 속지</figcaption></figure></div><p style="margin-top:14px">휴대폰을 대면 woodangro.kr/listen 으로 이어집니다. 낭독한 장면은 제가 이 책에서 가장 좋아하는 장면입니다. 지연이 자기 이야기를 드러내는 장면, 그 결핍을 드러냄으로써 류가 지연에게 끌리게 되는 장면입니다.</p></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">04 — 발행</p><h3>세트로 놓이다</h3><p>스티커 · 북페어 매대</p></header>
+      <div class="body"><p>노트북이나 다이어리에 붙이는 스티커로, 우당로 로고와 책 속 꽃다발, 고양이를 옮겼습니다.</p><div class="g g2" style="grid-template-columns:1fr"><figure><img src="img/goods/sticker.jpg" alt="노트북에 붙인 우당로 · 고양이 · 꽃다발 스티커" loading="lazy"><figcaption class="mono mute">스티커 — 遇當路 · 고양이 · 꽃다발</figcaption></figure></div><p class="mono mute" style="margin-top:8px">위 사진은 목업입니다.</p></div>
+    </div>
+  </div>
+</section>
+<section class="proj" id="p7" aria-labelledby="p7t">
+  <div class="wrap">
+    <div class="p-title" data-stop="07" data-x="-1"><span class="no">07</span><h2 id="p7t">tooo00o_</h2><span class="en">AI FILM CHANNEL · 2026</span></div>
+    <div class="hero"><img src="v2/img/tooo-hero.jpg" alt="tooo00o_ 영상 C06 — 흐린 하늘 아래 들판에서 흰 옷을 입고 춤추는 사람" loading="lazy"></div>
+    <div class="band">
+      <div><h3>OVERVIEW — 질문</h3><p>글로 쓰던 장면을 움직이는 이미지로 옮길 수 있을까. 이야기가 있는 단편영화처럼, 몇십 초 안에 하나의 장면이 남는 영상을 만들고 싶었습니다.</p></div>
+      <div><h3>OVERVIEW — 만든 것</h3><p>Higgsfield(AI)로 만드는 영상 채널 @tooo00o_ 입니다. 시네마틱 · 예술 뮤직비디오를 중심으로, 기획부터 연출과 편집까지 혼자 합니다.</p></div>
+      <dl><dt>작업기간</dt><dd>2026. 11 – 현재</dd><dt>기여도</dt><dd>단독</dd><dt>역할</dt><dd>기획 · 연출 · 편집</dd><dt>프로그램</dt><dd>Higgsfield (AI)</dd><dt>결과</dt><dd>영상 3편<br>인스타그램 @tooo00o_</dd></dl>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">01 — 기획</p><h3>세 갈래의 영상</h3><p>무엇이 주인공인가</p></header>
+      <div class="body"><div class="roles3"><div><b>서사</b><span>짧아도 시작과 끝이 있는 이야기.</span></div><div><b>상징 · 이미지</b><span>한 장면, 한 문장이 남는 영상.</span></div><div><b>공간 · 분위기</b><span>장소와 공기가 주인공인 영상.</span></div></div></div>
+    </div>
+    <div class="step">
+      <header data-stop="" data-x="-1"><p class="no">02 — 작업</p><h3>세 편</h3><p>16:9 두 편 · 9:16 한 편</p></header>
+      <div class="body"><div class="g g2"><figure style="margin:0"><video src="media/tooo/the_artist_is_present_homage.mp4" poster="media/tooo/the_artist_is_present_homage.jpg" controls preload="none" playsinline muted loop style="width:100%;display:block;background:#000"></video><figcaption class="mono mute" style="margin-top:6px">The Artist Is Present — 오마주 · 25초</figcaption></figure><figure style="margin:0"><video src="media/tooo/tooo_c06_169_long_bw.mp4" poster="media/tooo/tooo_c06_169_long_bw.jpg" controls preload="none" playsinline muted loop style="width:100%;display:block;background:#000"></video><figcaption class="mono mute" style="margin-top:6px">C06 — 흑백 · 20초</figcaption></figure></div><div class="g g3"><figure style="margin:0"><video src="media/tooo/tooo_strobe_color_v3.mp4" poster="media/tooo/tooo_strobe_color_v3.jpg" controls preload="none" playsinline muted loop style="width:100%;display:block;background:#000"></video><figcaption class="mono mute" style="margin-top:6px">N°001 — “It was clear, so no one noticed.” · 15초</figcaption></figure></div><p style="margin-top:14px"><a href="https://www.instagram.com/tooo00o_/" target="_blank" rel="noopener">인스타그램 @tooo00o_ →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-label="끝">
+  <div class="wrap">
+    <div class="arrive" data-stop="到着" data-x=".5"></div>
+    <h2>THANK YOU</h2>
+    <p>같은 길을 여기까지 걸어 주셔서 고맙습니다.</p>
+    <div class="links mono">
+      <a href="https://www.instagram.com/woodang_ro/" target="_blank" rel="noopener">INSTAGRAM @woodang_ro</a>
+      <a href="https://woodangro.kr/" target="_blank" rel="noopener">WOODANGRO.KR</a>
+      <a href="https://www.instagram.com/tooo00o_/" target="_blank" rel="noopener">INSTAGRAM @tooo00o_</a>
+      <a href="https://www.youtube.com/@BEAN-zq9ng" target="_blank" rel="noopener">YOUTUBE BEAN</a>
+      <a href="https://www.podbbang.com/channels/1793756" target="_blank" rel="noopener">PODBBANG 우당로의 기록</a>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer class="foot rv">
-  <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <p class="big" aria-label="우당로"><span class="br">「</span>遇當路<span class="br">」</span></p>
-  <div class="cols mono">
-    <div><p>[ 작업 ]</p><ul><li><a href="book/">책 발간</a></li><li><a href="web/">woodangro.kr</a></li><li><a href="haebang/">해방일기</a></li><li><a href="instagram/">인스타그램 연재</a></li><li><a href="etc/">기타</a></li><li><a href="about/">소개</a></li></ul></div>
-    <div><p>[ 링크 ]</p><ul>
-      <li><a href="https://www.instagram.com/woodang_ro/" target="_blank" rel="noopener">인스타그램</a></li>
-      <li><a href="https://www.youtube.com/@BEAN-zq9ng" target="_blank" rel="noopener">유튜브 BEAN</a></li>
-      <li><a href="https://www.podbbang.com/channels/1793756" target="_blank" rel="noopener">팟빵 우당로</a></li>
-      <li><a href="https://woodangro.kr/" target="_blank" rel="noopener">woodangro.kr</a></li>
-    </ul></div>
-  </div>
-  <p class="copy mono"><span>© 2026 안원빈 · 우당로</span><span>감정이 머무는 길, 우연이 당도하는 곳</span></p>
-</footer>
-<script src="assets/site.js" defer></script>
+<script>
+/* 遇當路 — 표지에서 마지막 장까지 이어지는 한 줄의 길 */
+(() => {
+  const svg = document.getElementById('road'), base = document.getElementById('roadBase'), ink = document.getElementById('roadInk'), g = document.getElementById('stops');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let samples = [], total = 0, marks = [];
+  function build() {
+    const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const wrap = document.querySelector('.wrap').getBoundingClientRect();
+    const gutX = Math.max(14, (W - Math.min(1120, W - 2 * Math.max(36, Math.min(110, W * .07)))) / 2 * .5);
+    const pts = [...document.querySelectorAll('[data-stop]')].map(el => {
+      const r = el.getBoundingClientRect(), fx = +el.dataset.x;
+      const x = fx < 0 ? gutX : W * fx;
+      const y = r.top + scrollY + (fx < 0 ? Math.min(r.height / 2, 18) : r.height / 2);
+      return { x, y, label: el.dataset.stop };
+    });
+    // 부드러운 길: 점 사이를 세로로 흐르는 곡선, 가끔 옆으로 휘어짐
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
+      const sway = (i % 2 ? 1 : -1) * (W < 700 ? 6 : Math.min(60, W * .05));
+      d += ` C ${a.x + sway} ${a.y + dy * .45}, ${b.x - sway} ${b.y - dy * .45}, ${b.x} ${b.y}`;
+    }
+    base.setAttribute('d', d); ink.setAttribute('d', d);
+    total = ink.getTotalLength();
+    samples = [];
+    for (let l = 0; l <= total; l += 24) samples.push([l, ink.getPointAtLength(l).y]);
+    samples.push([total, ink.getPointAtLength(total).y]);
+    ink.style.strokeDasharray = total;
+    g.innerHTML = ''; marks = [];
+    pts.forEach(p => {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'g'); s.setAttribute('class', 'st');
+      s.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="${p.label ? 6 : 4}"/>` + (p.label ? `<text x="${p.x + 12}" y="${p.y + 4}">${p.label}</text>` : '');
+      g.appendChild(s); marks.push([p.y, s]);
+    });
+    draw();
+  }
+  function draw() {
+    const y = scrollY + innerHeight * .62;
+    let l = total;
+    for (let i = 0; i < samples.length; i++) { if (samples[i][1] > y) { l = i ? samples[i - 1][0] : 0; break; } }
+    ink.style.strokeDashoffset = reduce ? 0 : total - l;
+    marks.forEach(([my, s]) => s.classList.toggle('on', reduce || my <= y));
+  }
+  let t = 0;
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; draw(); }); }, { passive: true });
+  addEventListener('resize', () => build());
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+  addEventListener('load', build);
+  build();
+})();
+</script>
 </body>
 </html>
